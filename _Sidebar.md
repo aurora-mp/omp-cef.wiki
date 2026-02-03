@@ -1,4 +1,5 @@
 * [Home](Home)
+
 ### Getting started
-* [[Installation]]
+* [[Installation Server-side]]
 * [[Quick Start]]
