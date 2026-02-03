@@ -1,5 +1,6 @@
 * [Home](Home)
 
 ### Getting started
-* [[Installation Server-side]]
+* [Installation (Server-side)](https://github.com/aurora-mp/omp-cef/wiki/Installation-(Server%E2%80%90side))
+* [Installation (Client-side)](https://github.com/aurora-mp/omp-cef/wiki/Installation-(Server%E2%80%90side))
 * [[Quick Start]]
