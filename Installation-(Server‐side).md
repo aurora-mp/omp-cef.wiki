@@ -39,7 +39,3 @@ cef_master_resource_key "1234567891234567"
 If you use a resource system (`CEF_AddResource(...)`):
 - place UI under `scriptfiles/cef/<ui_name>/`
 - call `CEF_AddResource("<ui_name>")` early on server startup (`OnGameModeInit`)
-
-## Samples/Examples
-
-### WIP
