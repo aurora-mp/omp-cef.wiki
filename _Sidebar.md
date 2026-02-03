@@ -1,3 +1,4 @@
 * [Home](Home)
-* [Natives](Natives)
-* [Callbacks](Callbacks)
+### Getting started
+* [[Installation]]
+* [[Quick Start]]
