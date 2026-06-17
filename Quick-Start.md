@@ -136,3 +136,6 @@ After connecting:
 ## Next steps
 
 - [Browser Modes](Browser-Modes)
+- [Resources and http://cef/](Resources-and-http-cef)
+- [JavaScript Events](JavaScript-Events)
+- [Samples Overview](Samples-Overview)
