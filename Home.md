@@ -7,6 +7,14 @@
 | Page | Purpose |
 |---|---|
 | [[What is omp-cef?|What-is-omp-cef]] | High-level overview and architecture. |
+| [[Installation: Server-side|Installation-Server-side]] | Install the server component/plugin and resources. |
+| [[Installation: Client-side|Installation-Client-side]] | Install the GTA client files. |
+| [[Quick Start|Quick-Start]] | Create the first Overlay2D browser. |
+| [[Natives]] | Pawn API reference. |
+| [[Callbacks]] | Pawn callback reference. |
+| [[JS API|JS-API]] | JavaScript bridge reference. |
+| [[Samples Overview|Samples-Overview]] | Demo gamemode. |
+| [[Troubleshooting]] | Common issues. |
 
 ## Important convention
 
