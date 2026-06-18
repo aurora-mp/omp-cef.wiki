@@ -36,10 +36,14 @@ Do **not** use `cef://...` for packaged resources.
 
 ```txt
 src/
-  client/          # injected client plugin: CEF OSR, DirectX9, SA-MP hooks
+  client/          # client plugin (CEF offscreen + DX9 + SA:MP hooks)
   server/
-    common/        # shared server-side networking/resources/protocol
-    omp/           # open.mp component integration
-    samp/          # SA-MP plugin integration
-  shared/          # shared protocol/types/utilities
+    common/        # network core, sessions, resources, protocol
+    omp/           # open.mp component (bridge + lifecycle + natives)
+    samp/          # SA-MP plugin (bridge + lifecycle + natives)
+   shared          # shared protocol/types (packets, serialization, common utilities)
+deps/              # deps (minhook, sdk, etc.)
+vcpkg.json         # vcpkg manifest (if using manifest mode)
+CMakeLists.txt
+CMakePresets.json  # CMake presets (configure/build presets for VS/CMake)
 ```
