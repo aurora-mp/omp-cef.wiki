@@ -88,6 +88,49 @@ scriptfiles/cef/demo/
     index-def456.css
 ```
 
+## Resource download UI modes
+
+When a player is missing packaged resources, the server can choose how the download progress is displayed.
+
+### SA-MP `server.cfg`
+
+```cfg
+cef_resources_loader_mode cef
+# cef_resources_loader_mode samp_dialog
+# cef_resources_loader_mode none
+# cef_resources_loader_dialog_id 32700
+```
+
+Legacy values are still accepted:
+
+```cfg
+cef_resources_loader_ui 1 # same as cef
+cef_resources_loader_ui 0 # same as none
+```
+
+### open.mp `config.json`
+
+```json
+{
+  "cef": {
+    "resources_loader_mode": "cef",
+    "resources_loader_dialog_id": 32700
+  }
+}
+```
+
+Available modes:
+
+| Mode | Behavior |
+|---|---|
+| `cef` | Uses the internal CEF loading UI. |
+| `samp_dialog` | Uses a server-side SA-MP/open.mp `TABLIST_HEADERS` dialog. |
+| `none` | Downloads silently. Use the download callbacks for custom TextDraws or server-side UI. |
+
+`cef_resources_loader_dialog_id` / `resources_loader_dialog_id` is only used by `samp_dialog`.
+
+The `samp_dialog` mode temporarily hides the SA-MP spawn screen during the resource download and restores the gamemode-requested spawn screen state when the download finishes.
+
 ## Cache notes
 
 If a resource does not update:

@@ -28,6 +28,37 @@ forward OnCefDownloadStart(playerid);
 
 Called when the player starts downloading CEF resources.
 
+## `OnCefDownloadProgress`
+
+```pawn
+forward OnCefDownloadProgress(
+    playerid,
+    const fileName[],
+    filePercent,
+    totalPercent,
+    fileDownloadedKb,
+    fileTotalKb,
+    totalDownloadedKb,
+    totalKb
+);
+```
+
+Called while the server sends resource data to the client.
+
+Parameters:
+
+| Parameter | Meaning |
+|---|---|
+| `fileName` | Current resource file being transferred. |
+| `filePercent` | Current file progress, from `0` to `100`. |
+| `totalPercent` | Overall resource download progress, from `0` to `100`. |
+| `fileDownloadedKb` | Downloaded amount for the current file, in KiB. |
+| `fileTotalKb` | Total size of the current file, in KiB. |
+| `totalDownloadedKb` | Downloaded amount for all queued resources, in KiB. |
+| `totalKb` | Total size of all queued resources, in KiB. |
+
+Use this callback for custom progress UI, such as TextDraw progress bars. `OnCefDownloadFinish` remains the reliable signal for hiding the UI.
+
 ## `OnCefDownloadFinish`
 
 ```pawn
