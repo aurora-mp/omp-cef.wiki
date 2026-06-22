@@ -29,10 +29,10 @@ CEF_RegisterEvent("login:submit", "OnLoginSubmit", Argument_String, Argument_Str
 Pawn callback:
 
 ```pawn
-forward OnLoginSubmit(playerid, const username[], const password[]);
-public OnLoginSubmit(playerid, const username[], const password[])
+forward OnLoginSubmit(playerid, browserid, const username[], const password[]);
+public OnLoginSubmit(playerid, browserid, const username[], const password[])
 {
-    printf("Login submit: player=%d username=%s", playerid, username);
+    printf("Login submit: browserid=%d, player=%d username=%s", browserid, playerid, username);
     return 1;
 }
 ```
