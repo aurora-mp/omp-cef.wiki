@@ -12,6 +12,8 @@
 - [Browser Modes](Browser-Modes)
 - [Resources and http://cef/](Resources-and-http-cef)
 - [Browser Lifecycle](Browser-Lifecycle)
+- [Browser layers](Browser-Layers)
+- [Game screen capture](Game-Screen-Capture)
 - [Input and Focus](Input-and-Focus)
 - [JavaScript Events](JavaScript-Events)
 - [Audio](Audio)
