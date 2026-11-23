@@ -29,13 +29,15 @@ Pawn:
 ```pawn
 CEF_RegisterEvent("login:submit", "OnLoginSubmit", Argument_String, Argument_String);
 
-forward OnLoginSubmit(playerid, const username[], const password[]);
-public OnLoginSubmit(playerid, const username[], const password[])
+forward OnLoginSubmit(playerid, browserid, const username[], const password[]);
+public OnLoginSubmit(playerid, browserid, const username[], const password[])
 {
-    printf("Login attempt: %s", username);
+    printf("Login attempt from browser %d: %s", browserid, username);
     return 1;
 }
 ```
+
+> Registered callbacks always receive `playerid` and `browserid` first, followed by the arguments declared in `CEF_RegisterEvent`, in the same order. Pawn does not check public signatures at runtime: omitting `browserid` shifts every argument by one and silently delivers wrong values.
 
 ## Built-in events
 

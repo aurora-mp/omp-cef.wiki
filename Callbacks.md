@@ -115,15 +115,23 @@ Called when the chat input open/closed state changes.
 
 Callbacks registered with `CEF_RegisterEvent` use the callback name you pass.
 
+They always receive `playerid` and `browserid` first, then the arguments declared in `CEF_RegisterEvent`, in the same order:
+
+```pawn
+forward MyCallback(playerid, browserid, /* registered arguments... */);
+```
+
 Example:
 
 ```pawn
 CEF_RegisterEvent("inventory:select", "OnInventorySelect", Argument_Integer);
 
-forward OnInventorySelect(playerid, itemid);
-public OnInventorySelect(playerid, itemid)
+forward OnInventorySelect(playerid, browserid, itemid);
+public OnInventorySelect(playerid, browserid, itemid)
 {
-    printf("Inventory item selected: player=%d item=%d", playerid, itemid);
+    printf("Inventory item selected: player=%d browser=%d item=%d", playerid, browserid, itemid);
     return 1;
 }
 ```
+
+> Pawn does not check public signatures at runtime. If `browserid` is missing from the callback, every argument is shifted by one: an integer silently receives the browser ID, and a string reads unrelated memory.
