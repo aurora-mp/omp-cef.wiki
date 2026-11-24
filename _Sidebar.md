@@ -16,6 +16,7 @@
 - [Game screen capture](Game-Screen-Capture)
 - [Input and Focus](Input-and-Focus)
 - [JavaScript Events](JavaScript-Events)
+- [Game data in JavaScript](Game-Data)
 - [Audio](Audio)
 - [HUD and Utilities](HUD-and-Utilities)
 - [Security Notes](Security-Notes)

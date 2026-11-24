@@ -57,6 +57,37 @@ cef.on("cef:escape_menu", (visible) => {
 });
 ```
 
+### `cef:player_list`
+
+When the server enables custom TAB mode:
+
+```pawn
+CEF_SetPlayerListMode(playerid, CEF_PLAYER_LIST_CUSTOM);
+```
+
+JavaScript can listen with:
+
+```js
+cef.on("cef:player_list", (visible) => {
+    document.querySelector("#scoreboard").hidden = !visible;
+});
+```
+
+### `game:data:playerStats`
+
+Player stats (health, armour, money, weapon, position, vehicle…) read directly by the client, without going through the server:
+
+```js
+cef.on("game:data:playerStats", (json) => {
+    const stats = JSON.parse(json);
+    console.log(stats.hp, stats.money);
+});
+
+cef.emit("game:data:pollPlayerStats", true, 100);
+```
+
+See [Game data in JavaScript](Game-Data) for all fields.
+
 ## Defensive JS wrapper
 
 For development, you can guard against loading the page in a normal browser:

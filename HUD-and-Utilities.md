@@ -70,3 +70,31 @@ cef.on("cef:escape_menu", (visible) => {
     document.body.classList.toggle("pause-open", visible);
 });
 ```
+
+## Custom TAB player list
+
+Replace the native SA-MP / open.mp player list (scoreboard) opened with TAB:
+
+```pawn
+CEF_SetPlayerListMode(playerid, CEF_PLAYER_LIST_CUSTOM);
+```
+
+| Mode | Behavior |
+|---|---|
+| `CEF_PLAYER_LIST_DEFAULT` | TAB opens the native player list (default) |
+| `CEF_PLAYER_LIST_DISABLED` | TAB is consumed, nothing opens |
+| `CEF_PLAYER_LIST_CUSTOM` | TAB is consumed and every browser receives `cef:player_list` |
+
+JavaScript:
+
+```js
+cef.on("cef:player_list", (visible) => {
+    document.querySelector("#scoreboard").hidden = !visible;
+});
+```
+
+TAB is ignored while the player is typing in a text field of a browser.
+
+## Player stats in JavaScript
+
+HUD-like data (health, armour, money, weapon, speed, position…) can be read directly by the page. See [Game data in JavaScript](Game-Data).

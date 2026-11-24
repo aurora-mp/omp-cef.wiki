@@ -254,3 +254,11 @@ native CEF_ExitGame(playerid);
 ```pawn
 native CEF_SetEscapeMenuMode(playerid, E_CEF_ESCAPE_MENU_MODE:mode);
 ```
+
+### `CEF_SetPlayerListMode`
+
+```pawn
+native CEF_SetPlayerListMode(playerid, E_CEF_PLAYER_LIST_MODE:mode);
+```
+
+Modes: `CEF_PLAYER_LIST_DEFAULT`, `CEF_PLAYER_LIST_DISABLED`, `CEF_PLAYER_LIST_CUSTOM`. In custom mode, browsers receive `cef:player_list(visible)`.
